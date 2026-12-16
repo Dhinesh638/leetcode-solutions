@@ -13,12 +13,12 @@ class Solution {
     while(start<=end)
     {
         int mid=start+((end-start)/2);
+        int c=0;
+        int d=1;
         int e=0;
         int f=0;
         for(int i=0;i<a;)
         {
-            int c=0;
-            int d=1;
             int j=i;
             while(d<=k && j<=a-1)
             {
@@ -28,23 +28,23 @@ class Solution {
                 }
                 else
                 {
-                    c=0;
                     break;
                 }
                 d++;
                 j++;
             }
-            d=1;
+            
             if(c==k)
             {
                 i+=k;
                 e++;
-                c=0;
             }
             else
             {
                 i++;
             }
+            c=0;
+            d=1;
         }
         if(e>=m)
         {
