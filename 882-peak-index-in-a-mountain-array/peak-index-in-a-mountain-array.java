@@ -4,23 +4,21 @@ class Solution {
         int a=arr.length;
         int start=1;
         int end=a-2;
+        int ans=0;
         while(start<=end)
         {
             int mid=start+((end-start)/2);
-            if(arr[mid]>arr[mid+1] && arr[mid]>arr[mid-1])
+            if(arr[mid]>arr[mid+1])
             {
-                return mid;
+                ans=mid;
+                end=mid-1;
             }
-            else if(arr[mid]<arr[mid+1])
+            else
             {
                 start=mid+1;
             }
-            else if(arr[mid]<arr[mid-1])
-            {
-                end=mid-1;
-            }
         }
-        return -1;
+        return ans;
         
     }
 }
