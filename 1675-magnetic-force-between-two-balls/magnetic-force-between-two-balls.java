@@ -18,10 +18,6 @@ class Solution {
                     last=position[i];
                     c++;
                 }
-                else
-                {
-                    continue;
-                }
             }
             if(c>=m)
             {
