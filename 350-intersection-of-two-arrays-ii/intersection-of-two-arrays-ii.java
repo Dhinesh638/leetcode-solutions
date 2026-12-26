@@ -118,37 +118,66 @@ class Solution {
     // int[] num=arr1.stream().mapToInt(Integer::intValue).toArray();
     // return num;
 
-    // 3. frequency optimized
+    // 3. frequency
+
+    // int a=nums1.length;
+    // int b=nums2.length;
+    // int[] small;
+    // int[] large;
+    // if(a>=b)
+    // {
+    //     small=nums2;
+    //     large=nums1;
+    // }
+    // else
+    // {
+    //     small=nums1;
+    //     large=nums2;
+    // }
+    // int[] arr=new int[1001];
+    // for(int i=0;i<small.length;i++)
+    // {
+    //     arr[small[i]]++;
+    // }
+    // ArrayList<Integer> arr1=new ArrayList<>();
+    // for(int i=0;i<large.length;i++)
+    // {
+    //     if(arr[large[i]]>0)
+    //     {
+    //         arr1.add(large[i]);
+    //         arr[large[i]]--;
+    //     }
+    // }
+    // int[] num=arr1.stream().mapToInt(Integer::intValue).toArray();
+    // return num;
+
+    // 4. sorting + two pointers
 
     int a=nums1.length;
+    Arrays.sort(nums1);
     int b=nums2.length;
-    int[] small;
-    int[] large;
-    if(a>=b)
+    Arrays.sort(nums2);
+    int i=0;
+    int j=0;
+    ArrayList<Integer> arr=new ArrayList<>();
+    while(i<a && j<b)
     {
-        small=nums2;
-        large=nums1;
-    }
-    else
-    {
-        small=nums1;
-        large=nums2;
-    }
-    int[] arr=new int[1001];
-    for(int i=0;i<small.length;i++)
-    {
-        arr[small[i]]++;
-    }
-    ArrayList<Integer> arr1=new ArrayList<>();
-    for(int i=0;i<large.length;i++)
-    {
-        if(arr[large[i]]>0)
+        if(nums1[i]==nums2[j])
         {
-            arr1.add(large[i]);
-            arr[large[i]]--;
+            arr.add(nums1[i]);
+            i++;
+            j++;
+        }
+        else if(nums1[i]>nums2[j])
+        {
+            j++;
+        }
+        else
+        {
+            i++;
         }
     }
-    int[] num=arr1.stream().mapToInt(Integer::intValue).toArray();
+    int[] num=arr.stream().mapToInt(Integer::intValue).toArray();
     return num;
 }
 }
