@@ -1,6 +1,8 @@
 class Solution {
     public int[] intersect(int[] nums1, int[] nums2) {
 
+        // 1. brute force
+
     //   int a=nums1.length;
     //   int b=nums2.length;
     //   int c=0;
@@ -57,61 +59,96 @@ class Solution {
     //   }
     //   return arr1;
 
+    // 2. hashmap
+
+    // int a=nums1.length;
+    // int b=nums2.length;
+    // int c=0;
+    // if(a>=b)
+    // {
+    //     c=a;
+    // }
+    // else
+    // {
+    //     c=b;
+    // }
+    // HashMap<Integer,Integer> arr=new HashMap<>();
+    // for(int i=0;i<c;i++)
+    // {
+    //     if(c==a)
+    //     {
+    //         arr.put(nums1[i],arr.getOrDefault(nums1[i],0)+1);
+    //     }
+    //     else
+    //     {
+    //         arr.put(nums2[i],arr.getOrDefault(nums2[i],0)+1);
+    //     }
+    // }
+    // ArrayList<Integer> arr1=new ArrayList<>();
+    // if(c==a)
+    // {
+    //     for(int i=0;i<b;i++)
+    //     {
+    //         if(arr.containsKey(nums2[i]))
+    //         {
+    //             arr1.add(nums2[i]);
+    //             arr.put(nums2[i],arr.get(nums2[i])-1);
+    //         }
+    //         if(arr.getOrDefault(nums2[i],0)==0)
+    //         {
+    //             arr.remove(nums2[i]);
+    //         }
+    //     }
+    // }
+    // else
+    // {
+    //     for(int i=0;i<a;i++)
+    //     {
+    //         if(arr.containsKey(nums1[i]))
+    //         {
+    //             arr1.add(nums1[i]);
+    //             arr.put(nums1[i],arr.get(nums1[i])-1);
+    //         }
+    //         if(arr.getOrDefault(nums1[i],0)==0)
+    //         {
+    //             arr.remove(nums1[i]);
+    //         }
+    //     }
+    // }
+    // int[] num=arr1.stream().mapToInt(Integer::intValue).toArray();
+    // return num;
+
+    // 3. frequency optimized
+
     int a=nums1.length;
     int b=nums2.length;
-    int c=0;
+    int[] small;
+    int[] large;
     if(a>=b)
     {
-        c=a;
+        small=nums2;
+        large=nums1;
     }
     else
     {
-        c=b;
+        small=nums1;
+        large=nums2;
     }
-    HashMap<Integer,Integer> arr=new HashMap<>();
-    for(int i=0;i<c;i++)
+    int[] arr=new int[1001];
+    for(int i=0;i<small.length;i++)
     {
-        if(c==a)
-        {
-            arr.put(nums1[i],arr.getOrDefault(nums1[i],0)+1);
-        }
-        else
-        {
-            arr.put(nums2[i],arr.getOrDefault(nums2[i],0)+1);
-        }
+        arr[small[i]]++;
     }
     ArrayList<Integer> arr1=new ArrayList<>();
-    if(c==a)
+    for(int i=0;i<large.length;i++)
     {
-        for(int i=0;i<b;i++)
+        if(arr[large[i]]>0)
         {
-            if(arr.containsKey(nums2[i]))
-            {
-                arr1.add(nums2[i]);
-                arr.put(nums2[i],arr.get(nums2[i])-1);
-            }
-            if(arr.getOrDefault(nums2[i],0)==0)
-            {
-                arr.remove(nums2[i]);
-            }
-        }
-    }
-    else
-    {
-        for(int i=0;i<a;i++)
-        {
-            if(arr.containsKey(nums1[i]))
-            {
-                arr1.add(nums1[i]);
-                arr.put(nums1[i],arr.get(nums1[i])-1);
-            }
-            if(arr.getOrDefault(nums1[i],0)==0)
-            {
-                arr.remove(nums1[i]);
-            }
+            arr1.add(large[i]);
+            arr[large[i]]--;
         }
     }
     int[] num=arr1.stream().mapToInt(Integer::intValue).toArray();
     return num;
-    }
+}
 }
