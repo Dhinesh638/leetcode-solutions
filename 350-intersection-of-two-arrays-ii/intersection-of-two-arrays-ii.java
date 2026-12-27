@@ -153,29 +153,80 @@ class Solution {
 
     // 4. sorting + two pointers
 
+    // int a=nums1.length;
+    // Arrays.sort(nums1);
+    // int b=nums2.length;
+    // Arrays.sort(nums2);
+    // int i=0;
+    // int j=0;
+    // ArrayList<Integer> arr=new ArrayList<>();
+    // while(i<a && j<b)
+    // {
+    //     if(nums1[i]==nums2[j])
+    //     {
+    //         arr.add(nums1[i]);
+    //         i++;
+    //         j++;
+    //     }
+    //     else if(nums1[i]>nums2[j])
+    //     {
+    //         j++;
+    //     }
+    //     else
+    //     {
+    //         i++;
+    //     }
+    // }
+    // int[] num=arr.stream().mapToInt(Integer::intValue).toArray();
+    // return num;
+
+    // 5.binary search
+
     int a=nums1.length;
-    Arrays.sort(nums1);
     int b=nums2.length;
+    Arrays.sort(nums1);
     Arrays.sort(nums2);
-    int i=0;
-    int j=0;
     ArrayList<Integer> arr=new ArrayList<>();
-    while(i<a && j<b)
+    int[] small;
+    int[] large;
+    if(a>b)
     {
-        if(nums1[i]==nums2[j])
+        small=nums2;
+        large=nums1;
+    }
+    else
+    {
+        small=nums1;
+        large=nums2;
+    }
+    int nstart=0;
+    for(int i=0;i<small.length;i++)
+    {
+        int ans=-1;
+        int start=nstart;
+        int end=large.length-1;
+        while(start<=end)
         {
-            arr.add(nums1[i]);
-            i++;
-            j++;
+            int mid=start+((end-start)/2);
+            if(small[i]==large[mid])
+            {
+                ans=mid;
+                end=mid-1;
+            }
+            else if(small[i]>large[mid])
+            {
+                start=mid+1;
+            }
+            else
+            {
+                end=mid-1;
+            }
         }
-        else if(nums1[i]>nums2[j])
-        {
-            j++;
-        }
-        else
-        {
-            i++;
-        }
+        if(ans!=-1)
+            {
+                arr.add(small[i]);
+                nstart=ans+1;
+            }
     }
     int[] num=arr.stream().mapToInt(Integer::intValue).toArray();
     return num;
