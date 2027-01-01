@@ -39,19 +39,22 @@
 // class Solution {
 //     public boolean containsNearbyDuplicate(int [] nums,int k)
 //     {
-//         HashSet<Integer> a=new HashSet<>();
-//         int b=nums.length;
-//         for(int i=0;i<b;i++)
+//         int a=nums.length;
+//         ArrayList<Integer> arr=new ArrayList<>();
+//         for(int i=0;i<a;i++)
 //         {
-//             if(a.contains(nums[i]))
+//             if(k-arr.size()>=0)
+//             {
+//             if(arr.contains(nums[i]))
 //             {
 //                 return true;
 //             }
-//             a.add(nums[i]);
-//              if(i>=k)
-//              {
-//                 a.remove(nums[i-k]);
-//              }
+//             }
+//             else
+//             {
+//                 arr.remove(0);
+//             }
+//             arr.add(nums[i]);
 //         }
 //         return false;
 //     }
