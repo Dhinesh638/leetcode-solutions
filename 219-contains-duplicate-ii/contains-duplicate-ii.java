@@ -36,52 +36,64 @@
 
 // 2. hashset
 
-// class Solution {
-//     public boolean containsNearbyDuplicate(int [] nums,int k)
-//     {
-//         int a=nums.length;
-//         ArrayList<Integer> arr=new ArrayList<>();
-//         for(int i=0;i<a;i++)
-//         {
-//             if(k-arr.size()>=0)
-//             {
-//             if(arr.contains(nums[i]))
-//             {
-//                 return true;
-//             }
-//             }
-//             else
-//             {
-//                 arr.remove(0);
-//             }
-//             arr.add(nums[i]);
-//         }
-//         return false;
-//     }
-// }
-
-// 3. hashmap
-
 class Solution {
     public boolean containsNearbyDuplicate(int [] nums,int k)
     {
         int a=nums.length;
-        HashMap<Integer,Integer> arr=new HashMap<>();
+        HashSet<Integer> arr=new HashSet<>();
         for(int i=0;i<a;i++)
         {
-            if(arr.containsKey(nums[i]))
+            if(arr.contains(nums[i]))
             {
-                if(i-arr.get(nums[i])<=k)
-                {
-                    return true;
-                }
-                arr.put(nums[i],i);
+                return true;
             }
-            else
+            arr.add(nums[i]);
+            if(i>=k)
             {
-                arr.put(nums[i],i);
+                arr.remove(nums[i-k]);
             }
+            
         }
-    return false;
+        return false;
     }
 }
+
+// 3. hashmap
+
+// class Solution {
+//     public boolean containsNearbyDuplicate(int [] nums,int k)
+//     {
+//         int a=nums.length;
+//         HashMap<Integer,Integer> arr=new HashMap<>();
+//         for(int i=0;i<a;i++)
+//         {
+//             if(arr.containsKey(nums[i]))
+//             {
+//                 if(i-arr.get(nums[i])<=k)
+//                 {
+//                     return true;
+//                 }
+//            arr.put(nums[i],i);
+//         }
+//     return false;
+//     }
+// }
+
+// 4. arrlist (tle)
+
+// int a=nums.length;
+//         ArrayList<Integer> arr=new ArrayList<>();
+//         for(int i=0;i<a;i++)
+//         {
+//             if(arr.size()>k)
+//             {
+//                 arr.remove(0);
+//             }
+//             if(arr.contains(nums[i]))
+//             {
+//                 return true;
+//             }
+//             arr.add(nums[i]);
+            
+//         }
+//         return false;
